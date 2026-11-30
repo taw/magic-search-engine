@@ -221,4 +221,11 @@ BanList.for_format("modern") do
     "Violent Outburst" => "legal",
     "Umezawa's Jitte" => "legal",
   )
+
+  change(
+    "2026-11-30",
+    "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026",
+    "Basking Broodscale" => "banned",
+    "Malevolent Rumble" => "banned",
+  )
 end

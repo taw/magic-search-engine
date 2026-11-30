@@ -200,4 +200,10 @@ BanList.for_format("timeless") do
     "Bridge from Below" => "conjurable",
     "Storm Crow" => "conjurable",
   )
+
+  change(
+    "2026-11-30",
+    "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026",
+    "Vampiric Tutor" => "restricted",
+  )
 end

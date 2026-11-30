@@ -16,10 +16,12 @@ describe "Formats - Timeless" do
     format = Format["timeless"].new
     restricted = db.cards.each_value.select{|card| format.legality(card) == "restricted" }
     restricted.map(&:name).sort.should eq(
-      ["Channel", "Demonic Tutor", "Necropotence", "Tibalt's Trickery"]
+      ["Channel", "Demonic Tutor", "Necropotence", "Tibalt's Trickery", "Vampiric Tutor"]
     )
     assert_legality "timeless", Date.parse("2026-01-01"), "Necropotence", "legal"
     assert_legality "timeless", Date.parse("2026-03-01"), "Necropotence", "restricted"
+    assert_legality "timeless", Date.parse("2026-11-29"), "Vampiric Tutor", "legal"
+    assert_legality "timeless", Date.parse("2026-11-30"), "Vampiric Tutor", "restricted"
   end
 
   # This is what the format was created for - the cards Historic pre-banned

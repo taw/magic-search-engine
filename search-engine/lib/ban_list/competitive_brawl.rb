@@ -171,4 +171,10 @@ BanList.for_format("competitive brawl") do
     "Wrenn and Six" => "banned_as_commander",
     "Yuriko, the Tiger's Shadow" => "banned_as_commander",
   )
+
+  change(
+    "2026-11-30",
+    "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026",
+    "Minsc & Boo, Timeless Heroes" => "banned_as_commander",
+  )
 end

@@ -54,7 +54,7 @@ describe "Formats - Competitive Brawl" do
 
   let(:today) { Date.today }
 
-  it "has one card banned and twelve cards banned as commander" do
+  it "has one card banned and thirteen cards banned as commander" do
     banned = db.cards.each_value.select{|card| Format["competitive brawl"].new.legality(card) == "banned" }
     banned.map(&:name).should eq(["Lutri, the Spellchaser"])
 
@@ -62,6 +62,7 @@ describe "Formats - Competitive Brawl" do
     commander_banned.map(&:name).sort.should eq([
       "Ajani, Nacatl Pariah",
       "Light-Paws, Emperor's Voice",
+      "Minsc & Boo, Timeless Heroes",
       "Nadu, Winged Wisdom",
       "Oko, Thief of Crowns",
       "Old Stickfingers",
@@ -81,6 +82,8 @@ describe "Formats - Competitive Brawl" do
     assert_legality "competitive brawl", Date.parse("2026-10-12"), "Ajani, Nacatl Pariah", "banned_as_commander"
     assert_legality "competitive brawl", Date.parse("2026-10-11"), "Yuriko, the Tiger's Shadow", "legal"
     assert_legality "competitive brawl", Date.parse("2026-10-12"), "Yuriko, the Tiger's Shadow", "banned_as_commander"
+    assert_legality "competitive brawl", Date.parse("2026-11-29"), "Minsc & Boo, Timeless Heroes", "legal"
+    assert_legality "competitive brawl", Date.parse("2026-11-30"), "Minsc & Boo, Timeless Heroes", "banned_as_commander"
   end
 
   # The two lists are built on opposite principles, neither is a subset of the other

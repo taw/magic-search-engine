@@ -110,4 +110,14 @@ BanList.for_format("pioneer") do
     "https://magic.wizards.com/en/news/announcements/banned-and-restricted-may-18-2026",
     "Cori-Steel Cutter" => "banned",
   )
+
+  change(
+    "2026-11-30",
+    "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026",
+    "Amalia Benavides Aguirre" => "legal",
+    "Wildgrowth Walker" => "banned",
+    "Badgermole Cub" => "banned",
+    "Academic Dispute" => "banned",
+    "Monstrous Rage" => "banned",
+  )
 end
