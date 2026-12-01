@@ -733,4 +733,11 @@ BanList.for_format("duel commander") do
     "Lumra, Bellow of the Woods" => "banned_as_commander",
     "The Fantasticar" => "banned_as_commander",
   )
+
+  change(
+    "2026-11-30",
+    "https://www.duelcommander.org/announcements/2026/11/30/",
+    "Geist of Saint Traft" => "legal",
+    "Uro, Titan of Nature's Wrath" => "legal",
+  )
 end

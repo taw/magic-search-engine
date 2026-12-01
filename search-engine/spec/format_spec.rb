@@ -271,8 +271,12 @@ describe "Formats" do
   # We don't have all historical legality for Duel Commander yet,
   # maybe add it at some later point
   it "duel commander" do
-    assert_count_cards 'banned:"duel commander"', 227
-    assert_count_cards 'restricted:"duel commander"', 30
+    assert_count_cards 'banned:"duel commander"', 226
+    assert_count_cards 'restricted:"duel commander"', 29
+    assert_legality "duel commander", Date.parse("2026-11-29"), "Geist of Saint Traft", "banned_as_commander"
+    assert_legality "duel commander", Date.parse("2026-11-30"), "Geist of Saint Traft", "legal"
+    assert_legality "duel commander", Date.parse("2026-11-29"), "Uro, Titan of Nature's Wrath", "banned"
+    assert_legality "duel commander", Date.parse("2026-11-30"), "Uro, Titan of Nature's Wrath", "legal"
   end
 
   it "historic" do
