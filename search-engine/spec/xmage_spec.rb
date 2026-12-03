@@ -13,7 +13,6 @@ describe "XMage" do
       "Trait Doctoring",
       # other
       "Heirloom Epic",
-      "Lorehold, the Historian",
       "Secret of Bloodbending"
   end
 end
