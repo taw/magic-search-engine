@@ -28,6 +28,7 @@ class Query
     end
     @sorter = Sorter.new(@metadata[:sort], @seed)
     @warnings += @sorter.warnings
+    @warnings += Sorter.new(@metadata[:prefer], @seed).warnings
   end
 
   def needs_seed?
@@ -51,7 +52,7 @@ class Query
       results = db.printings
     end
 
-    SearchResults.new(@sorter.sort(results), logger, ungrouped?)
+    SearchResults.new(@sorter.sort(results), logger, ungrouped?, @metadata[:prefer])
   end
 
   def to_s
@@ -59,6 +60,7 @@ class Query
       @cond.to_s,
       # ("time:#{maybe_quote(@metadata[:time])}" if @metadata[:time]),
       ("sort:#{@metadata[:sort]}" if @metadata[:sort]),
+      ("prefer:#{@metadata[:prefer]}" if @metadata[:prefer]),
       ("view:#{@metadata[:view]}" if @metadata[:view]),
     ].compact.join(" ")
     (@metadata[:ungrouped] ? "++#{str}" : str)

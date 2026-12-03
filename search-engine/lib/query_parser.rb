@@ -72,8 +72,17 @@ private
         s.start_with?("-") ? s[1..] : "-#{s}"
       end
     end
-    # Resolve some aliases
-    sort_order = sort_order.map do |s|
+    sort_order = normalize_sort_order(sort_order)
+
+    @metadata[:sort] = sort_order.join(",") if sort_order != ["default"]
+
+    if prefer_order = @metadata[:prefer]
+      @metadata[:prefer] = normalize_sort_order(prefer_order.split(",")).join(",")
+    end
+  end
+
+  def normalize_sort_order(order)
+    order.map do |s|
       {
         "cmc" => "mv",
         "-cmc" => "-mv",
@@ -95,7 +104,6 @@ private
       }[s] || s
     end
 
-    @metadata[:sort] = sort_order.join(",") if sort_order != ["default"]
   end
 
   def conds_to_query(conds)

@@ -1,10 +1,11 @@
 class SearchResults
-  attr_reader :printings, :warnings
+  attr_reader :printings, :warnings, :prefer
 
-  def initialize(printings, warnings, ungrouped)
+  def initialize(printings, warnings, ungrouped, prefer=nil)
     @printings = printings
     @warnings = warnings
     @ungrouped = ungrouped
+    @prefer = prefer
   end
 
   def card_names

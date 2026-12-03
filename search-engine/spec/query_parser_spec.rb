@@ -93,6 +93,7 @@ describe "QueryParser" do
     assert_search_parse "border:black", "border=black"
     assert_search_parse "border:yellow", "border=yellow"
     assert_search_parse "sort:new", "sort=new"
+    assert_search_parse "prefer:new", "prefer=new"
     assert_search_parse "view:images", "view=images"
     assert_search_parse "time:2012", "time=2012"
     assert_search_parse "other:t:planeswalker", "other=t:planeswalker"
@@ -416,8 +417,17 @@ describe "QueryParser" do
     assert_search_parse "sort:cmc direction:desc", "SORT = MV DIRECTION = DESC"
   end
 
+  it "prefer" do
+    assert_search_parse "prefer:cmc", "prefer:mv"
+    assert_search_parse "prefer:pow,-tou", "prefer:power,-toughness"
+  end
+
   it "warns for bad sort:" do
     Query.new('sort:awesomeness').warnings.should eq(["Unknown sort order: awesomeness. Known options are: artist, ci, cmc, color, default, firstprint, lastprint, mv, name, new, newall, number, old, oldall, pow, power, rand, random, rarity, released, set, tou, toughness; and their combinations."])
+  end
+
+  it "warns for bad prefer:" do
+    Query.new('prefer:awesomeness').warnings.should eq(["Unknown sort order: awesomeness. Known options are: artist, ci, cmc, color, default, firstprint, lastprint, mv, name, new, newall, number, old, oldall, pow, power, rand, random, rarity, released, set, tou, toughness; and their combinations."])
   end
 
   it "warns for bad view:" do

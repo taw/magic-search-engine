@@ -20,6 +20,10 @@ describe SearchResults do
     end
   end
 
+  it "keeps prefer metadata for later result presentation" do
+    db.search("t:djinn prefer:new").prefer.should eq "new"
+  end
+
   describe ".best_printing" do
     let(:printings) { db.search("!Mahamoti Djinn").printings }
 
