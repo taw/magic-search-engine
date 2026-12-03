@@ -38,14 +38,6 @@ describe SearchResults do
         db.search(query).best_printings.map(&:id).should eq [printing_id]
       end
     end
-
-    it "uses random preference to vary the chosen printing by query seed" do
-      printing_ids = (0...20).map do |seed|
-        Query.new('name:"Mahamoti Djinn" prefer:random', seed.to_s).search(db).best_printings.first.id
-      end
-
-      printing_ids.uniq.sort.should eq %w[3ed/66 4ed/84]
-    end
   end
 
   describe ".best_printing" do

@@ -29,14 +29,15 @@ class Query
     @sorter = Sorter.new(@metadata[:sort], @seed)
     @warnings += @sorter.warnings
     if @metadata[:prefer]
-      @preference_sorter = Sorter.new(@metadata[:prefer], @seed)
+      # sort:random is calculated as hash(seed, card.name), so all printings have the same value
+      # and prefer:random wouldn't work anyway. So we don't need to generate the seed for it
+      @preference_sorter = Sorter.new(@metadata[:prefer], "")
       @warnings += @preference_sorter.warnings
     end
   end
 
   def needs_seed?
-    (@metadata[:sort] and @metadata[:sort] =~ /\b(rand|random)\b/i) or
-      (@metadata[:prefer] and @metadata[:prefer] =~ /\b(rand|random)\b/i)
+    @metadata[:sort] and @metadata[:sort] =~ /\b(rand|random)\b/i
   end
 
   def search(db)
