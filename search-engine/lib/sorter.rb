@@ -155,6 +155,11 @@ class Sorter
     results.sort_by(&key_function)
   end
 
+  def first_printing(results)
+    return results.min_by(&:default_sort_index) unless @sort_order
+    results.min_by(&key_function)
+  end
+
   def ==(other)
     other.is_a?(Sorter) and sort_order == other.sort_order and warnings == other.warnings
   end

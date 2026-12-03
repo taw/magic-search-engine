@@ -28,11 +28,15 @@ class Query
     end
     @sorter = Sorter.new(@metadata[:sort], @seed)
     @warnings += @sorter.warnings
-    @warnings += Sorter.new(@metadata[:prefer], @seed).warnings
+    if @metadata[:prefer]
+      @preference_sorter = Sorter.new(@metadata[:prefer], @seed)
+      @warnings += @preference_sorter.warnings
+    end
   end
 
   def needs_seed?
-    @metadata[:sort] && @metadata[:sort] =~ /\b(rand|random)\b/i
+    (@metadata[:sort] and @metadata[:sort] =~ /\b(rand|random)\b/i) or
+      (@metadata[:prefer] and @metadata[:prefer] =~ /\b(rand|random)\b/i)
   end
 
   def search(db)
@@ -52,7 +56,12 @@ class Query
       results = db.printings
     end
 
-    SearchResults.new(@sorter.sort(results), logger, ungrouped?, @metadata[:prefer])
+    SearchResults.new(
+      @sorter.sort(results),
+      warnings: logger,
+      ungrouped: ungrouped?,
+      preference_sorter: @preference_sorter,
+    )
   end
 
   def to_s

@@ -85,20 +85,20 @@ class CardController < ApplicationController
     case view_mode
     when "full"
       # force detailed view
-      @cards = paginate_card_groups(card_groups, page, 10)
+      @cards = paginate_card_groups(card_groups, page, 10, preference_sorter: results.preference_sorter)
       render "index_full"
     when "images"
-      @cards = paginate_card_groups(card_groups, page, 60)
+      @cards = paginate_card_groups(card_groups, page, 60, preference_sorter: results.preference_sorter)
       render "index_images"
     when "text"
-      @cards = paginate_card_groups(card_groups, page, 60)
+      @cards = paginate_card_groups(card_groups, page, 60, preference_sorter: results.preference_sorter)
       render "index_text"
     when "checklist"
-      @cards = paginate_card_groups(card_groups, page, 500)
+      @cards = paginate_card_groups(card_groups, page, 500, preference_sorter: results.preference_sorter)
       render "index_checklist"
     else
       # default view
-      @cards = paginate_card_groups(card_groups, page, 25)
+      @cards = paginate_card_groups(card_groups, page, 25, preference_sorter: results.preference_sorter)
     end
   end
 
@@ -108,10 +108,10 @@ class CardController < ApplicationController
   # after slicing rather than before. "sort:newall" groups ~36k cards, and
   # mapping all of them to throw away all but 25 was most of the time this
   # action spent outside the search itself.
-  def paginate_card_groups(card_groups, page, per_page)
+  def paginate_card_groups(card_groups, page, per_page, preference_sorter:)
     WillPaginate::Collection.create(page, per_page, card_groups.size) do |pager|
       window = card_groups[pager.offset, pager.per_page] || []
-      pager.replace(window.map{|printings| [SearchResults.best_printing(printings), printings]})
+      pager.replace(window.map{|printings| [SearchResults.best_printing(printings, preference_sorter: preference_sorter), printings]})
     end
   end
 end

@@ -21,7 +21,7 @@ describe SearchResults do
   end
 
   it "keeps prefer metadata for later result presentation" do
-    db.search("t:djinn prefer:new").prefer.should eq "new"
+    db.search("t:djinn prefer:new").preference_sorter.sort_order.should eq ["new", "default"]
   end
 
   describe ".best_printing" do

@@ -1,11 +1,11 @@
 class SearchResults
-  attr_reader :printings, :warnings, :prefer
+  attr_reader :printings, :warnings, :preference_sorter
 
-  def initialize(printings, warnings, ungrouped, prefer=nil)
+  def initialize(printings, warnings: [], ungrouped: false, preference_sorter: nil)
     @printings = printings
     @warnings = warnings
     @ungrouped = ungrouped
-    @prefer = prefer
+    @preference_sorter = preference_sorter
   end
 
   def card_names
@@ -31,13 +31,26 @@ class SearchResults
   # Everything showing one printing per card - search results, format banlists,
   # the API - wants the one we have a picture of, or the page is a wall of
   # blank card frames.
-  def self.best_printing(printings)
-    printings.find(&:image_path) || printings[0]
+  #
+  # If explicit preferences are given, use them to pick the best printing.
+  # Otherwise, use sort order.
+  # In either case, cards without pictures are the last resort.
+  def self.best_printing(printings, ungrouped: false, preference_sorter: nil)
+    if ungrouped
+      printings[0]
+    elsif preference_sorter
+      preference_sorter.first_printing(printings.select(&:image_path)) ||
+        preference_sorter.first_printing(printings)
+    else
+      printings.find(&:image_path) || printings[0]
+    end
   end
 
-  # One printing per card, in result order
+  # One printing per card, in result order (unless expicit preferences are given)
   def best_printings
-    card_groups.map{|printings| SearchResults.best_printing(printings)}
+    card_groups.map{|printings|
+      SearchResults.best_printing(printings, ungrouped: @ungrouped, preference_sorter: @preference_sorter)
+    }
   end
 
   def size
