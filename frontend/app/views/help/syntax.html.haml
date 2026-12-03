@@ -696,7 +696,7 @@
       = search_help "time:now f:standard", "Standard as of today, so without cards from sets which haven't been released yet"
 
     %h4#sort Sort results
-    %div Use sort: operator to order results in a different way. By default alphabetical sorting is used.
+    %div Use <code>sort:</code> operator to order results in a different way. By default alphabetical sorting is used.
     %div Results with equal sort key are then sorted by name.
     %div Missing values (like cards with no mana value when sorting by mana value) go last.
     %div You can use minus to reverse search order, or comma to specify multiple search keys.
@@ -733,6 +733,14 @@
       = search_help "sort:power direction:asc", "keep the order sort:power produces, so highest power first (synonym of sort:power)"
       = search_help "sort:power direction:desc", "reverse the order sort:power produces, so lowest power first (synonym of sort:-power)"
       = search_help "sort:pow,-tou direction:desc", "reverse every key, so lowest power first, then highest toughness (synonym of sort:-pow,tou)"
+
+    %div
+      By default results are grouped, and only one printing per card is returned. This follows the same order as <code>sort:</code>, so <code>sort:new</code> will both sort by newest, and choose the newest printing of each card and so on. You can override it by <code>prefer:</code>.
+    %div Same expressions are accepted as for <code>sort:</code>, but since only different printings of the same card are compared, many options like <code>prefer:power</code> or <code>prefer:mv</code> wouldn't do anything.
+    %ul
+      = search_help "t:spider sort:new prefer:old", "Spider cards, sorted by newest, but with oldest regular-set printing preferred for each card"
+      = search_help "banned:legacy prefer:newall", "Legacy banned cards, sorted by name alphabetically (default), with newest printing preferred for each card"
+      = search_help "banned:pauper prefer:-rarity", "Pauper banned cards, sorted by name alphabetically (default), with lowest rarity printing preferred for each card (common if available)"
 
     %h4#all-printings Display all printings
     %div If multiple printings of same card match, by default only one is shown (with most recent Standard-legal printing having priority). You can choose to see all printings with <code>++</code>:
