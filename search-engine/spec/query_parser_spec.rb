@@ -342,6 +342,7 @@ describe "QueryParser" do
     assert_search_parse "promo:setpromo", "is:set_promo"
     assert_search_parse "promo:setpromo", "promo:set_promo"
     assert_search_parse "-promo:setpromo", "not:set_promo"
+    assert_search_parse "promo:universesbeyond", "promo:ub"
     # Underscores don't turn a non-promo-type into one
     Query.new("is:set_promos").warnings.should eq(["Unrecognized token: is:set_promos"])
   end
