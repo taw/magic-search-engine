@@ -359,4 +359,11 @@ BanList.for_format("commander") do
     "Biorhythm" => "legal",
     "Lutri, the Spellchaser" => "banned_as_companion",
   )
+
+  change(
+    "2026-12-14",
+    "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026",
+    "Griselbrand" => "legal",
+    "Sylvan Primordial" => "legal",
+  )
 end

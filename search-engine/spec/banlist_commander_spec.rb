@@ -44,6 +44,12 @@ describe "Banlist" do
       "unbanned", "Painter's Servant"
   end
 
+  it "2026" do
+    assert_commander_banlist_changes "December 2026",
+      "unbanned", "Griselbrand",
+      "unbanned", "Sylvan Primordial"
+  end
+
  it "2017" do
     assert_commander_banlist_changes "April 2017",
       "banned", "Leovold, Emissary of Trest",
