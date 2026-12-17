@@ -278,6 +278,7 @@ describe "Card nicknames" do
       "Shambling Vent",
       "Shore Leave Planet",
       "Soulstone Sanctuary",
+      "Southport Keep",
       "Spawning Pool",
       "Stalking Stones",
       "Stirring Wildwood",

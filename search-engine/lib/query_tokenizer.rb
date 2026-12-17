@@ -460,7 +460,7 @@ class QueryTokenizer
         end
      # is:companion / not:companion mean the ability and are handled by the nickname branch above,
      # only frame:companion reaches the frame effect here
-     elsif s.scan(/(is|not|frame)\s*[:=]\s*(colorshifted|companion|compasslanddfc|convertdfc|devoid|draft|enchantment|etched|extendedart|fandfc|fullart|inverted|legendary|lesson|miracle|mooneldrazidfc|originpwdfc|shatteredglass|showcase|snow|spree|sunmoondfc|tombstone|upsidedowndfc|wanted|waxingandwaningmoondfc)\b/i)
+     elsif s.scan(/(is|not|frame)\s*[:=]\s*(colorshifted|companion|compasslanddfc|convertdfc|devoid|draft|enchantment|etched|extendedart|fandfc|fullart|inverted|legendary|lesson|miracle|mooneldrazidfc|originpwdfc|shatteredglass|showcase|snow|spree|sunmoondfc|tombstone|upsidedowndfc|wanted|waxingandwaningmoondfc|translucent)\b/i)
         tokens << [:not] if s[1].downcase == "not"
         tokens << [:test, ConditionFrameEffect.new(s[2].downcase)]
       elsif s.check(PROMO_TYPE_QUERY) and (promo_type = parse_promo_type(s[2]))
@@ -477,7 +477,7 @@ class QueryTokenizer
       elsif s.scan(/frame\s*[:=]\s*(?:"(.*?)"|([\.\p{L}\p{Digit}_]+))/i)
         frame = (s[1]||s[2]).downcase
         frame_types = %W[1993 1997 2003 2015 future m15 modern new old]
-        frame_effects = %W[colorshifted companion compasslanddfc convertdfc devoid draft enchantment etched extendedart fandfc fullart inverted legendary lesson miracle mooneldrazidfc originpwdfc shatteredglass showcase snow spree sunmoondfc tombstone upsidedowndfc wanted waxingandwaningmoondfc]
+        frame_effects = %W[colorshifted companion compasslanddfc convertdfc devoid draft enchantment etched extendedart fandfc fullart inverted legendary lesson miracle mooneldrazidfc originpwdfc shatteredglass showcase snow spree sunmoondfc tombstone upsidedowndfc wanted waxingandwaningmoondfc translucent]
         @warnings << "Unknown frame: #{frame}. Known frame types are: #{frame_types.join(", ")}. Known frame effects are: #{frame_effects.join(", ")}."
       elsif s.scan(/(is|not)\s*[:=]\s*(black-bordered|gold-bordered|silver-bordered|white-bordered|yellow-bordered)\b/i)
         tokens << [:not] if s[1].downcase == "not"
