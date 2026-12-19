@@ -24,6 +24,7 @@ pack:
 
 queries:
   dual_land: "e:{set} number:275,277,280,281,283,288,291,293,294,305" # Common Planet dual lands
+  tribble: "e:{set} number:327-331" # Borderless Tribble legends (2U, 2R, 1M), foil only
   klingon: "e:{set} number:426-435" # Klingon frame (1C, 6U, 3R); the 436-445 Klingon script copies are Collector-only
   # Borderless lands 332-337, scenes 338-362, LCARS 363-391, LCARS shock lands 392-401, classic Enterprise 402-425,
   # Klingon frame 426-435. Excludes Klingon script, extended art and all surge foils (Collector-only).
@@ -153,6 +154,11 @@ sheets:
     - rawquery: "{boosterfun} r:m"
       rate: 1
       count: 22
+    # Tribble legends: confirmed in this slot, but not in the WotC article. Unofficial rate: ~1 in 180 packs
+    # from ~2,000 Play Boosters counted on Reddit (11 hits); rate 5 gives 1 in 203. Flat across rarities, like their prices.
+    - rawquery: "{tribble}"
+      rate: 5
+      count: 5
 
   non_foil_land:
     any:
