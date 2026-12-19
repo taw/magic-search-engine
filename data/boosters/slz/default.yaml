@@ -9,9 +9,10 @@
 #
 # Not every card will come out of the printer looking the same—and that's part of the charm. Most cards will appear in this classic black-and-white photocopy treatment. But 10% of the time, you'll find a photocopy negative card, flipping the colors for an even more striking look. And 5% of the time, when the printer decides to get really temperamental, your card will have this jittery CMYK look that we're calling the color banding treatment.
 #
-# According to https://mtg.wiki/page/Secret_Lair:_The_Zeta_Set#Bonus_cards
-# the set also has 17 bonus cards "Three each of the basic lands, Entomb and Ghostly Prison",
-# but it's not revealed how they're distributed yet.
+# Plus 1 bonus card in every pack, not in WotC's announcement but confirmed by pack openings.
+# No rates are known. The 16 lands share one price band (~$3-11, Wastes in the middle), so they get equal weight.
+# Shivan Dragon (380) is known from single pulls. Unofficial, price-based rate: at ~$16 this weak card sits at
+# the price floor of color banding rares (~1 in 485 packs per card), so it gets weight 1 against 30 per land (1 in 481).
 
 name: "Zeta Booster"
 
@@ -19,12 +20,15 @@ queries:
   photocopy: "number<=121"
   negative: "number>=122 number<=242"
   banding: "number>=243 number<=363"
+  bonus_land: "e:{set} number:364-379"
+  bonus_rare: "e:{set} number:380"
 
 pack:
   common: 3
   uncommon: 2
   wildcard: 1
   rare_mythic: 1
+  bonus: 1
 
 sheets:
   common:
@@ -87,3 +91,11 @@ sheets:
       chance: 15
     - use: mythic
       chance: 5
+  bonus:
+    any:
+    - rawquery: "{bonus_land}"
+      count: 16
+      rate: 30
+    - rawquery: "{bonus_rare}" # Shivan Dragon
+      count: 1
+      rate: 1
