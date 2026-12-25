@@ -1,7 +1,8 @@
 name: "{set_name} Jumpstart Booster"
 # Each theme has a rarity (20 common, 20 rare, 11 mythic) but only one version, so rarity is set with `chance`.
 # - https://mtg.wiki/page/Marvel_Super_Heroes_Jumpstart
-# Wizards published no odds. Common 3 : rare 2 : mythic 1 is an estimate from 280 opened packs.
+# Wizards published no odds. Common 3 : rare 2 : mythic 1 is an estimate from 280 opened packs:
+# - https://github.com/taw/magic-search-engine/pull/695
 packs:
 - agents_of_s_h_i_e_l_d: 20
   chance: 3
