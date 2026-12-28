@@ -1187,7 +1187,7 @@ describe PackFactory do
 
   # They have very different odds, so every rarity is 1:15 chance of foil
   #
-  # No guarantee it will apply to all of them, seems so far
+  # No guarantee it will apply to all of them, 2XM is different
   context "Sets with dedicated foil slot" do
     context "A25" do
       let(:set_code) { "a25" }
@@ -1236,10 +1236,11 @@ describe PackFactory do
       context "foil" do
         let(:foil) { true }
         it do
-          ev[common].should eq Rational(8, 91) * Rational(2, 13)
-          ev[uncommon].should eq Rational(3, 80) * Rational(2, 13)
-          ev[rare].should eq Rational(4, 121*2+40) * Rational(2, 13)
-          ev[mythic].should eq Rational(2, 121*2+40) * Rational(2, 13)
+          # Foils are 15:5:1, unlike the 8:3:2 nonfoil slots
+          ev[common].should eq Rational(2, 91) * Rational(15, 21)
+          ev[uncommon].should eq Rational(2, 80) * Rational(5, 21)
+          ev[rare].should eq Rational(4, 121*2+40) * Rational(1, 21)
+          ev[mythic].should eq Rational(2, 121*2+40) * Rational(1, 21)
         end
       end
     end
