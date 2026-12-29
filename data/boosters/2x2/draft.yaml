@@ -10,23 +10,39 @@ sheets:
     rawquery: "e:{set} number:332"
     count: 1
   rare_mythic_with_showcase:
-    # Independent 5.66% borderless draws give approximately 11% per two-slot pack.
+    # Mythics are half as common as rares, and 1/5 of the copies of each card
+    # with a borderless version are borderless (https://www.lethe.xyz/mtg/collation/2x2.html).
+    # That is 5.71% borderless per slot, and 11% of packs, matching WotC.
     any:
-    - use: rare_mythic
-      chance: 9434
-    - use: rare_mythic_showcase
-      chance: 566
+    - use: rare_showcase            # borderless rares
+      rate: 2
+      count: 30
+    - use: rare_has_showcase        # normal version of those 30
+      rate: 8
+      count: 30
+    - use: rare_has_no_showcase     # rares with no borderless version
+      rate: 10
+      count: 90
+    - use: mythic_showcase
+      rate: 1
+      count: 20
+    - use: mythic_has_showcase
+      rate: 4
+      count: 20
+    - use: mythic_has_no_showcase
+      rate: 5
+      count: 20
   dedicated_foil_double_masters:
     foil: true
+    # WotC: 1.25% (1/80) borderless rare or mythic per foil slot.
+    # The rest is inferred: 5% rare or mythic in total, and 3:1 commons to uncommons.
+    # This fits 2880 foils counted by https://www.lethe.xyz/mtg/collation/2x2.html
     any:
     - use: common_with_showcase
-      chance: 8
+      chance: 57
     - use: uncommon_with_showcase
+      chance: 19
+    - use: rare_mythic
       chance: 3
-    # This rarity tier occupies 2/13 of the foil slot; 13/160 within it is 1.25% overall.
-    - any:
-      - use: rare_mythic
-        chance: 147
-      - use: rare_mythic_showcase
-        chance: 13
-      chance: 2
+    - use: rare_mythic_showcase
+      chance: 1
