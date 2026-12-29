@@ -37,7 +37,7 @@ describe "Modal cards" do
     assert_search_results %q[fo:/\n•/ -is:modal],
       "Celebr-8000",
       "Item Crate",
-      "Kharis & The Beholder",
+      "Kharis & the Beholder",
       "Maître Tree"
 
     # cards that talk about modes without having any
