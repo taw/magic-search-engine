@@ -6,13 +6,15 @@ pack:
 sheets:
   dedicated_foil_double_masters:
     foil: true
+    # WotC published no foil rates. 15:5:1 is inferred to fit 1534 foils counted by
+    # https://www.lethe.xyz/mtg/collation/2xm.html (1108 C, 350 U, 69 R, 7 M)
     any:
       - query: "r<=c"
         count: 91
-        chance: 8
+        chance: 15
       - query: "r:u"
         count: 80
-        chance: 3
+        chance: 5
       - any:
         - query: "r:r"
           count: 121
@@ -20,4 +22,4 @@ sheets:
         - query: "r:m"
           count: 40
           rate: 1
-        chance: 2
+        chance: 1
