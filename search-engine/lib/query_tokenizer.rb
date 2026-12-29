@@ -60,10 +60,9 @@ class QueryTokenizer
         # and is default, skip it
       elsif s.scan(/or\b/i)
         tokens << [:or]
-      elsif s.scan(%r[(R&D\b|\bDungeons\s*&|&\s*Dragons\b|\bMinsc\s*&|&\s*Boo\b)]i)
-        # special cases with & in name, not split cards
+      elsif s.scan(%r[(R&D\b)]i)
         tokens << [:test, ConditionWord.new(s[1])]
-      elsif s.scan(%r[[\/&]+]i)
+      elsif s.scan(%r[\/+]i)
         tokens << [:slash_slash]
       elsif s.scan(/-/i)
         tokens << [:not]
@@ -543,7 +542,7 @@ class QueryTokenizer
       elsif s.scan(/!\s*(.*)/)
         name = s[1]
         # This doesn't do the extra preprocessing doing ! as complete query would do
-        if name =~ %r[&|/] && name !~ /R&D|Dungeons\s*&\s*Dragons|Minsc\s*&|&\s*Boo/i
+        if name.include?("//")
           cond = ConditionExactMultipart.new(name)
         else
           cond = ConditionExact.new(name)

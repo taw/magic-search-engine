@@ -101,23 +101,15 @@ describe "Return to Ravnica block" do
   it "! //" do
     assert_search_results "!Alive // Well", "Alive", "Well"
     assert_search_results "!Well // Alive", "Alive", "Well"
-    assert_search_results "!Alive & Well", "Alive", "Well"
-    assert_search_results "!Well & Alive", "Alive", "Well"
     assert_search_results "!Alive//Well", "Alive", "Well"
     assert_search_results "!Well//Alive", "Alive", "Well"
-    assert_search_results "!Alive&Well", "Alive", "Well"
-    assert_search_results "!Well&Alive", "Alive", "Well"
   end
 
   it "//" do
     assert_search_results "Alive // Well", "Alive", "Well"
     assert_search_results "Well // Alive", "Alive", "Well"
-    assert_search_results "Alive & Well", "Alive", "Well"
-    assert_search_results "Well & Alive", "Alive", "Well"
     assert_search_results "Alive//Well", "Alive", "Well"
     assert_search_results "Well//Alive", "Alive", "Well"
-    assert_search_results "Alive&Well", "Alive", "Well"
-    assert_search_results "Well&Alive", "Alive", "Well"
   end
 
   it "// one side only" do
@@ -126,7 +118,6 @@ describe "Return to Ravnica block" do
     assert_search_results "well //", "Alive", "Well"
     assert_search_results "cmc=5 // cmc=2", "Blood", "Flesh"
     assert_search_results "c:r // c:r", "Catch", "Release"
-    assert_search_equal "&", "is:split"
   end
 
   it "nested //" do
