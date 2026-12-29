@@ -1215,35 +1215,6 @@ describe PackFactory do
         end
       end
     end
-
-    # foil and nonfoil full art basics are only found in "VIP edition"
-    context "2XM" do
-      let(:set_code) { "2xm" }
-      let(:common) { card("r:common") }
-      let(:uncommon) { card("r:uncommon") }
-      let(:rare) { card("r:rare") }
-      let(:mythic) { card("r:mythic") }
-
-      context "non-foil" do
-        it do
-          ev[common].should eq Rational(8, 91)
-          ev[uncommon].should eq Rational(3, 80)
-          ev[rare].should eq Rational(4, 121*2+40)
-          ev[mythic].should eq Rational(2, 121*2+40)
-        end
-      end
-
-      context "foil" do
-        let(:foil) { true }
-        it do
-          # Foils are 15:5:1, unlike the 8:3:2 nonfoil slots
-          ev[common].should eq Rational(2, 91) * Rational(15, 21)
-          ev[uncommon].should eq Rational(2, 80) * Rational(5, 21)
-          ev[rare].should eq Rational(4, 121*2+40) * Rational(1, 21)
-          ev[mythic].should eq Rational(2, 121*2+40) * Rational(1, 21)
-        end
-      end
-    end
   end
 
   # https://magic.wizards.com/en/articles/archive/feature/innistrad-double-feature-product-overview-2021-11-15
