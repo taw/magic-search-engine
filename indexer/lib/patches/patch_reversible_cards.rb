@@ -15,7 +15,7 @@ class PatchReversibleCards < Patch
       when "SNC", "PSNC"
         # This looks like garbage data in mtgjson, these aren't reversible at all
         unreverse(card)
-      when "SLD", "REX", "ECL"
+      when "SLD", "REX", "ECL", "O8ED", "O9ED"
         # These are at least easily fixable
         unreverse(card)
         assign_number(card)
