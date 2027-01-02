@@ -1,0 +1,9 @@
+# One of 33 oversized cards. Star-numbered convention promos were handed out separately.
+# https://www.magiclibrarities.net/435-rarities-eighth-edition-box-topper-cards-english-cards-index.html
+name: "{set_name} Box Topper"
+pack:
+  box_topper: 1
+sheets:
+  box_topper:
+    rawquery: "e:o8ed -is:reversibleback -number:/★/"
+    count: 33
