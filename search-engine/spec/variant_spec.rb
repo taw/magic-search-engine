@@ -23,6 +23,6 @@ describe "Variant spec" do
   end
 
   it "is:baseset" do
-    assert_search_equal "is:baseset", "number:1-set -variant:misprint -variant:foreign -variant:arena"
+    assert_search_equal "is:baseset", "number:1-set -variant:misprint -variant:foreign -variant:arena -is:reversibleback"
   end
 end

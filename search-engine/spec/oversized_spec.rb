@@ -7,7 +7,7 @@ describe "Oversized cards" do
   # them oversized is dropped by PatchMtgjsonBugs.
   it "is:oversized" do
     # I don't trust da1/unk data either way
-    assert_search_equal "is:oversized -e:p09,p10,p11,unk,punk", "e:pcmd,oc13,oc14,oc15,oc16,oc17,oc18,oc19,oc20,oc21,ocm1,ocmd,ppc1,phel,ovnt,olgc,pmic,oafc,olep,o90p or (Baldur's Gate Wilderness)"
+    assert_search_equal "is:oversized -e:p09,p10,p11,unk,punk", "e:pcmd,oc13,oc14,oc15,oc16,oc17,oc18,oc19,oc20,oc21,ocm1,ocmd,ppc1,phel,ovnt,olgc,pmic,oafc,olep,o90p,o8ed,o9ed or (Baldur's Gate Wilderness)"
     assert_search_equal "not:oversized", "-(is:oversized)"
   end
 
